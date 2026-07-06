@@ -75,9 +75,30 @@ export default function Education() {
             <p style={{ margin: '0 0 6px', color: '#e2eaf4', fontSize: '14px', fontWeight: '600', lineHeight: 1.5 }}>
               "Random Forests Robustness in Genomic Prediction and Selection"
             </p>
-            <p style={{ margin: 0, color: '#7a9bbf', fontSize: '12px', fontFamily: 'monospace' }}>
-              Score: <span style={{ color: '#60a5fa', fontWeight: '700' }}>17 / 20</span>
-            </p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+              <p style={{ margin: 0, color: '#7a9bbf', fontSize: '12px', fontFamily: 'monospace' }}>
+                Score: <span style={{ color: '#60a5fa', fontWeight: '700' }}>17 / 20</span>
+              </p>
+              <a
+                href="https://drive.google.com/file/d/1ve53utRPlBvBFqDsUam6mcvESXpxn4fL/view?usp=sharing"
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  fontFamily: 'monospace',
+                  fontSize: '11px',
+                  color: '#60a5fa',
+                  border: '1px solid #1e3a5f',
+                  borderRadius: '4px',
+                  padding: '3px 10px',
+                  textDecoration: 'none',
+                  background: 'rgba(59,130,246,0.06)',
+                  letterSpacing: '0.05em',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                📄 Read Thesis
+              </a>
+            </div>
           </div>
         </div>
 
