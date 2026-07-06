@@ -20,7 +20,7 @@ const BRAND = {
   'FluxCD':              { bar: '#5468FF' },
   'Rook-Ceph':           { bar: '#00A3FF' },
   'Velero / OADP':       { bar: '#326CE5' },
-  'Veeam Kasten':        { bar: '#00B4E5' },
+  'Veeam Kasten':        { bar: '#00C853' },
   'NGINX Ingress':       { bar: '#009639' },
   'Envoy / Gateway API': { bar: '#AC6199' },
   'Prometheus':          { bar: '#E6522C' },
