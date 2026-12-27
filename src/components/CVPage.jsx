@@ -7,56 +7,56 @@ const RH_ID = '230-060-261'
 const blue = '#1d4ed8'
 const darkBlue = '#0f172a'
 const gray = '#475569'
-const lightGray = '#94a3b8'
 const red = '#dc2626'
 
 const s = StyleSheet.create({
-  page: { fontFamily: 'Helvetica', fontSize: 9, color: darkBlue, padding: '14mm 14mm 14mm 14mm', backgroundColor: '#ffffff' },
+  page: { fontFamily: 'Helvetica', fontSize: 8.5, color: darkBlue, padding: '11mm 12mm', backgroundColor: '#ffffff' },
 
   // Header
-  header: { flexDirection: 'row', alignItems: 'center', gap: 16, borderBottom: `2pt solid ${blue}`, paddingBottom: 12, marginBottom: 14 },
-  photo: { width: 64, height: 64, borderRadius: 32, objectFit: 'cover' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 14, borderBottom: `2pt solid ${blue}`, paddingBottom: 10, marginBottom: 10 },
+  photo: { width: 58, height: 58, borderRadius: 29, objectFit: 'cover' },
   headerText: { flex: 1 },
-  name: { fontSize: 17, fontFamily: 'Helvetica-Bold', color: darkBlue, marginBottom: 3 },
-  title: { fontSize: 9, color: blue, marginBottom: 3 },
-  contact: { fontSize: 8, color: gray },
+  name: { fontSize: 16, fontFamily: 'Helvetica-Bold', color: darkBlue, marginBottom: 3 },
+  title: { fontSize: 9.5, color: blue, marginBottom: 3 },
+  contact: { fontSize: 7.8, color: gray },
+  summary: { fontSize: 8.2, color: '#334155', lineHeight: 1.35, marginBottom: 12 },
 
   // Columns
-  cols: { flexDirection: 'row', gap: 20 },
-  left: { flex: 1 },
-  right: { width: 155 },
+  cols: { flexDirection: 'row', gap: 18 },
+  left: { flex: 1.6 },
+  right: { width: 150 },
 
   // Section
-  sectionTitle: { fontSize: 8, fontFamily: 'Helvetica-Bold', color: blue, textTransform: 'uppercase', letterSpacing: 1.2, borderBottom: `0.5pt solid #bfdbfe`, paddingBottom: 2, marginBottom: 8 },
-  section: { marginBottom: 14 },
+  sectionTitle: { fontSize: 7.8, fontFamily: 'Helvetica-Bold', color: blue, textTransform: 'uppercase', letterSpacing: 1.1, borderBottom: `0.5pt solid #bfdbfe`, paddingBottom: 2, marginBottom: 7 },
+  section: { marginBottom: 12 },
 
   // Entry
   entryHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 1 },
-  entryRole: { fontSize: 9, fontFamily: 'Helvetica-Bold', color: darkBlue, flex: 1, paddingRight: 8 },
-  entryPeriod: { fontSize: 8, color: gray },
-  entryCompany: { fontSize: 8.5, color: blue, marginBottom: 2 },
-  entryNote: { fontSize: 7.5, color: '#ca8a04', marginBottom: 3 },
-  bullet: { fontSize: 8, color: '#374151', marginBottom: 2, paddingLeft: 8 },
-  entryGap: { marginBottom: 10 },
+  entryRole: { fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: darkBlue, flex: 1, paddingRight: 8 },
+  entryPeriod: { fontSize: 7.5, color: gray },
+  entryCompany: { fontSize: 8, color: blue, marginBottom: 2 },
+  entryNote: { fontSize: 7.2, color: '#a16207', marginBottom: 2 },
+  bullet: { fontSize: 7.7, color: '#374151', lineHeight: 1.25, marginBottom: 1.5, paddingLeft: 7 },
+  entryGap: { marginBottom: 9 },
 
   // Skills
-  skillsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
-  skill: { fontSize: 7.5, color: blue, backgroundColor: '#eff6ff', border: `0.5pt solid #bfdbfe`, borderRadius: 2, paddingHorizontal: 4, paddingVertical: 1.5 },
+  skillsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 2.5 },
+  skill: { fontSize: 7, color: blue, backgroundColor: '#eff6ff', border: `0.5pt solid #bfdbfe`, borderRadius: 2, paddingHorizontal: 3.5, paddingVertical: 1.3 },
 
   // Certs
-  certBlock: { marginBottom: 5 },
-  certLabel: { fontSize: 8.5, fontFamily: 'Helvetica-Bold', color: '#1e3a8a' },
-  certSub: { fontSize: 7.5, color: gray },
-  rhHeader: { fontSize: 8, fontFamily: 'Helvetica-Bold', color: red, marginBottom: 3, marginTop: 6 },
-  rhLine: { fontSize: 7.5, color: '#374151', marginBottom: 1.5 },
+  certBlock: { marginBottom: 4 },
+  certLabel: { fontSize: 8, fontFamily: 'Helvetica-Bold', color: '#1e3a8a' },
+  certSub: { fontSize: 7.2, color: gray },
+  rhHeader: { fontSize: 7.8, fontFamily: 'Helvetica-Bold', color: red, marginBottom: 2, marginTop: 5 },
+  rhLine: { fontSize: 7, color: '#374151', lineHeight: 1.2, marginBottom: 1.2 },
 
   // Languages
-  langLine: { fontSize: 8.5, color: '#374151', marginBottom: 2 },
+  langLine: { fontSize: 8, color: '#374151', marginBottom: 2 },
 })
 
 function CVDocument() {
   return (
-    <Document title="Miguel Tomás — CV">
+    <Document title="Miguel Tomás — CV" author="Miguel Tomás Braga" subject="Platform Engineer CV">
       <Page size="A4" style={s.page}>
 
         {/* Header */}
@@ -65,9 +65,14 @@ function CVDocument() {
           <View style={s.headerText}>
             <Text style={s.name}>Miguel Tomás Beirão Antunes Moreira Braga</Text>
             <Text style={s.title}>Platform Engineer · MLOps · DevOps</Text>
-            <Text style={s.contact}>Lisboa, Portugal  ·  miguel_braga_inv@outlook.pt  ·  github.com/mikeebraga</Text>
+            <Text style={s.contact}>Lisboa, Portugal  |  miguel_braga_inv@outlook.pt  |  github.com/mikeebraga</Text>
           </View>
         </View>
+
+        <Text style={s.summary}>
+          Platform Engineer with experience building and operating Kubernetes and OpenShift platforms for national healthcare infrastructure.
+          Strong background in GitOps, CI/CD, Ansible, observability, cloud-native architecture, and MLOps.
+        </Text>
 
         <View style={s.cols}>
 
@@ -84,7 +89,7 @@ function CVDocument() {
                   <Text style={s.entryPeriod}>Jan 2023 – Present</Text>
                 </View>
                 <Text style={s.entryCompany}>Timestamp · SPMS (National Health Service IT)</Text>
-                <Text style={s.entryNote}>↑ Promoted from DevOps Engineer</Text>
+                <Text style={s.entryNote}>Promoted from DevOps Engineer</Text>
                 {[
                   'Managed Kubernetes & OpenShift clusters for national healthcare infrastructure.',
                   'Implemented CI/CD pipelines with GitLab CI across multiple environments.',
@@ -92,7 +97,7 @@ function CVDocument() {
                   'Built observability stack with Prometheus, Grafana, and Loki.',
                   'Client — Navigator: Kafka, Redis, Kasten, FluxCD on OpenShift; GitOps migration; Quay image pipelines.',
                   'Client — NAV: OpenShift support, Artemis, TLS certificates, troubleshooting.',
-                ].map((b, i) => <Text key={i} style={s.bullet}>· {b}</Text>)}
+                ].map((b, i) => <Text key={i} style={s.bullet}>- {b}</Text>)}
               </View>
 
               <View style={s.entryGap}>
@@ -105,7 +110,7 @@ function CVDocument() {
                   'Managed sales workflows in a global chemical company.',
                   'Participated in AI/ML/Data Science digital transformation initiatives.',
                   'Trained in Python, R, SQL, Tableau, and Microsoft Azure.',
-                ].map((b, i) => <Text key={i} style={s.bullet}>· {b}</Text>)}
+                ].map((b, i) => <Text key={i} style={s.bullet}>- {b}</Text>)}
               </View>
             </View>
 
@@ -119,7 +124,7 @@ function CVDocument() {
                   <Text style={s.entryPeriod}>2022</Text>
                 </View>
                 <Text style={s.entryCompany}>FCT Nova de Lisboa</Text>
-                <Text style={s.bullet}>· Thesis: "Random Forests Robustness in Genomic Prediction and Selection" — 17/20</Text>
+                <Text style={s.bullet}>- Thesis: "Random Forests Robustness in Genomic Prediction and Selection" - 17/20</Text>
               </View>
 
               <View>
@@ -162,6 +167,9 @@ function CVDocument() {
 
               <Text style={s.rhHeader}>Red Hat · {RH_ID}</Text>
               {[
+                'RHCA in Enterprise Linux · Nov 2026',
+                'RH Specialist in OpenShift Virtualization · Nov 2026',
+                'RH Specialist in Building Resilient Microservices · Nov 2026',
                 'RHCE in OpenShift · May 2026',
                 'RH Dev in AI · Jul 2025',
                 'RHCA Cloud-native · Apr 2024',
@@ -171,7 +179,10 @@ function CVDocument() {
                 'RHCE Enterprise Linux · Mar 2024',
                 'RHCSA OpenShift · Jul 2023',
                 'RHCSA · Apr 2023',
-              ].map(c => <Text key={c} style={s.rhLine}>· {c}</Text>)}
+              ].map(c => <Text key={c} style={s.rhLine}>- {c}</Text>)}
+
+              <Text style={s.rhHeader}>HashiCorp</Text>
+              <Text style={s.rhLine}>- Terraform Associate · 2026</Text>
             </View>
 
             {/* Languages */}
