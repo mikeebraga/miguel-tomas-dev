@@ -44,12 +44,6 @@ const certGroups = [
     color: RH_COLOR,
     items: [
       {
-        title: 'Red Hat Certified Architect (RHCA)',
-        issuer: RH, year: 'May 2026',
-        tags: ['Enterprise Architecture'],
-        color: RH_COLOR, certId: RH_ID,
-      },
-      {
         title: 'Red Hat Certified Engineer in OpenShift',
         issuer: RH, year: 'May 2026',
         tags: ['OpenShift Container Platform 4.14'],
