@@ -32,7 +32,7 @@ export default function About() {
           My career path has a bit of an ironic twist: I hold a degree in Marine Sciences and spent three tough months onboard physical container ships during the COVID-19 pandemic. While I decided the ocean life wasn't for me, I couldn't quite escape containers. Today, I've traded physical cargo for Docker containers, and ocean navigation for Kubernetes and OpenShift orchestration.
         </p>
         <p style={{ color: '#7a9bbf', lineHeight: 1.85, fontSize: '15px' }}>
-          With a Master's in Big Data Analytics, over 3.5 years of DevOps experience, and almost Redhat Certified Architect, I know how to keep enterprise infrastructure stable and secure under heavy workloads. I guess you could say I'm still a pilot at heart — just steering cloud clusters instead of cargo ships.
+          With a Master's in Big Data Analytics, over 4 years of DevOps experience, and Redhat Certified Architect, I know how to keep enterprise infrastructure stable and secure under heavy workloads. I guess you could say I'm still a pilot at heart — just steering cloud clusters instead of cargo ships.
         </p>
       </motion.div>
     </section>
