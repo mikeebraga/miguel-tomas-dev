@@ -4,8 +4,9 @@ import { useInView } from 'react-intersection-observer'
 const CNCF = 'CNCF / Linux Foundation'
 const RH = 'Red Hat'
 const RH_ID = '230-060-261'
-const RH_VALID = 'Valid until May 2029'
 const RH_COLOR = '#EE0000'
+const HASHICORP = 'HashiCorp'
+const HASHICORP_COLOR = '#7B42BC'
 
 const certGroups = [
   {
@@ -16,7 +17,6 @@ const certGroups = [
         title: 'Certified Kubernetes Security Specialist (CKS)',
         issuer: CNCF,
         year: 'Jul 2024',
-        valid: 'Valid until Jul 2026',
         tags: ['Kubernetes Security', 'Runtime Security', 'Supply Chain'],
         color: '#1D4ED8',
         certId: 'LF-icftssyk18',
@@ -25,7 +25,6 @@ const certGroups = [
         title: 'Certified Kubernetes Application Developer (CKAD)',
         issuer: CNCF,
         year: 'Jan 2024',
-        valid: 'Valid until Jan 2027',
         tags: ['Kubernetes', 'Application Design', 'Workloads'],
         color: '#2563EB',
         certId: 'LF-j51wzuddqr',
@@ -34,7 +33,6 @@ const certGroups = [
         title: 'Certified Kubernetes Administrator (CKA)',
         issuer: CNCF,
         year: 'Nov 2023',
-        valid: 'Valid until Nov 2026',
         tags: ['Kubernetes', 'Cluster Administration', 'Networking'],
         color: '#326CE5',
         certId: 'LF-47ftkstuv5',
@@ -46,64 +44,102 @@ const certGroups = [
     color: RH_COLOR,
     items: [
       {
+        title: 'Red Hat Certified Architect (RHCA)',
+        issuer: RH, year: 'May 2026',
+        tags: ['Enterprise Architecture'],
+        color: RH_COLOR, certId: RH_ID,
+      },
+      {
         title: 'Red Hat Certified Engineer in OpenShift',
-        issuer: RH, year: 'May 2026', valid: RH_VALID,
+        issuer: RH, year: 'May 2026',
         tags: ['OpenShift Container Platform 4.14'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified Developer in AI',
-        issuer: RH, year: 'Jul 2025', valid: RH_VALID,
+        issuer: RH, year: 'Jul 2025',
         tags: ['OpenShift AI 2.8', 'OpenShift 4.14'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified Advanced Developer in Cloud-native Applications',
-        issuer: RH, year: 'Apr 2024', valid: RH_VALID,
+        issuer: RH, year: 'Apr 2024',
         tags: ['OpenShift Container Platform 4.10'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified Advanced System Administrator in OpenShift',
-        issuer: RH, year: 'May 2026', valid: RH_VALID,
+        issuer: RH, year: 'May 2026',
         tags: ['OpenShift Container Platform 4.14'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified Engineer in Ansible',
-        issuer: RH, year: 'Mar 2024', valid: RH_VALID,
+        issuer: RH, year: 'Mar 2024',
         tags: ['Ansible Automation Platform 2.2', 'RHEL 9'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified Advanced System Administrator in Ansible',
-        issuer: RH, year: 'Mar 2024', valid: RH_VALID,
+        issuer: RH, year: 'Mar 2024',
         tags: ['Ansible Automation Platform 2.2', 'RHEL 9'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified Engineer in Enterprise Linux',
-        issuer: RH, year: 'Mar 2024', valid: RH_VALID,
+        issuer: RH, year: 'Mar 2024',
         tags: ['RHEL 9'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified System Administrator in OpenShift',
-        issuer: RH, year: 'Jul 2023', valid: RH_VALID,
+        issuer: RH, year: 'Jul 2023',
         tags: ['OpenShift Container Platform 4.6'],
         color: RH_COLOR, certId: RH_ID,
       },
       {
         title: 'Red Hat Certified System Administrator (RHCSA)',
-        issuer: RH, year: 'Apr 2023', valid: RH_VALID,
+        issuer: RH, year: 'Apr 2023',
         tags: ['RHEL 9'],
         color: RH_COLOR, certId: RH_ID,
+      },
+      {
+        title: 'Red Hat Certified Specialist in OpenShift Virtualization',
+        issuer: RH, year: 'Nov 2026',
+        tags: ['OpenShift Virtualization'],
+        color: RH_COLOR, certId: RH_ID,
+      },
+      {
+        title: 'Red Hat Certified Specialist in Building Resilient Microservices',
+        issuer: RH, year: 'Nov 2026',
+        tags: ['Building Resilient Microservices'],
+        color: RH_COLOR, certId: RH_ID,
+      },
+      {
+        title: 'Red Hat Certified Architect in Enterprise Linux',
+        issuer: RH, year: 'Nov 2026',
+        tags: ['Enterprise Linux'],
+        color: RH_COLOR, certId: RH_ID,
+      },
+    ],
+  },
+  {
+    group: 'HashiCorp',
+    color: HASHICORP_COLOR,
+    items: [
+      {
+        title: 'Terraform Associate',
+        issuer: HASHICORP,
+        year: '2026',
+        tags: ['Terraform', 'Infrastructure as Code'],
+        color: HASHICORP_COLOR,
+        certId: 'bf16149d-3a3f-4f2d-8436-e41698372987',
       },
     ],
   },
 ]
 
-function CertCard({ title, issuer, year, valid, tags, color, certId, delay }) {
+function CertCard({ title, issuer, year, tags, color, certId, delay }) {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
   return (
     <motion.div
@@ -133,7 +169,6 @@ function CertCard({ title, issuer, year, valid, tags, color, certId, delay }) {
             border: `1px solid ${color}44`, borderRadius: '4px',
             padding: '2px 8px', display: 'block', marginBottom: '3px',
           }}>{year}</span>
-          {valid && <span style={{ fontFamily: 'monospace', fontSize: '10px', color: '#4ade80' }}>{valid}</span>}
         </div>
       </div>
       {tags?.length > 0 && (
