@@ -1,4 +1,5 @@
 import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer'
+import { Link } from 'react-router-dom'
 import profileImg from '../assets/me_CV.jpeg'
 
 const RH_ID = '230-060-261'
@@ -191,39 +192,197 @@ function CVDocument() {
 
 export default function CVPage() {
   return (
-    <div style={{ minHeight: '100vh', background: '#f1f5f9', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontFamily: 'sans-serif', padding: '40px 24px' }}>
-      <div style={{ background: '#fff', borderRadius: '12px', padding: '48px 40px', maxWidth: '480px', width: '100%', textAlign: 'center', boxShadow: '0 4px 32px rgba(0,0,0,0.1)' }}>
-        <div style={{ fontSize: '48px', marginBottom: '16px' }}>📄</div>
-        <h1 style={{ margin: '0 0 8px', fontSize: '22px', color: '#0f172a', fontWeight: '700' }}>Miguel Tomás — CV</h1>
-        <p style={{ margin: '0 0 32px', color: '#64748b', fontSize: '14px', lineHeight: 1.6 }}>
-          Platform Engineer · MLOps · DevOps<br />
-          Lisboa, Portugal
-        </p>
-        <PDFDownloadLink
-          document={<CVDocument />}
-          fileName="MiguelTomas_CV.pdf"
-          style={{ textDecoration: 'none' }}
-        >
-          {({ loading }) => (
-            <button style={{
-              background: loading ? '#93c5fd' : '#1d4ed8',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '8px',
-              padding: '14px 36px',
-              fontSize: '15px',
-              fontWeight: '700',
-              cursor: loading ? 'wait' : 'pointer',
-              width: '100%',
-              marginBottom: '12px',
+    <div style={{
+      minHeight: '100vh',
+      background: 'radial-gradient(circle at 15% 15%, rgba(29,78,216,0.16), transparent 32%), #060d17',
+      color: '#c9d4e0',
+      fontFamily: 'sans-serif',
+      padding: '32px 24px 48px',
+    }}>
+      <div style={{ maxWidth: '1080px', margin: '0 auto' }}>
+        <Link to="/" style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          color: '#93c5fd',
+          textDecoration: 'none',
+          fontSize: '13px',
+          fontWeight: '600',
+          marginBottom: '56px',
+        }}>
+          <span aria-hidden="true">←</span> Back to portfolio
+        </Link>
+
+        <main style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+          gap: 'clamp(48px, 8vw, 96px)',
+          alignItems: 'center',
+        }}>
+          <section>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              color: '#60a5fa',
+              fontFamily: 'monospace',
+              fontSize: '11px',
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              marginBottom: '18px',
             }}>
-              {loading ? 'A gerar PDF...' : '⬇ Download CV (PDF)'}
-            </button>
-          )}
-        </PDFDownloadLink>
-        <a href="/" style={{ display: 'block', color: '#64748b', fontSize: '13px', textDecoration: 'none', marginTop: '8px' }}>
-          ← Voltar ao site
-        </a>
+              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#3b82f6' }} />
+              Curriculum Vitae
+            </div>
+
+            <h1 style={{
+              margin: '0 0 18px',
+              color: '#e2eaf4',
+              fontSize: 'clamp(38px, 6vw, 68px)',
+              lineHeight: 1.02,
+              letterSpacing: '-0.04em',
+              fontWeight: '750',
+            }}>
+              Miguel Tomás<br />
+              <span style={{ color: '#3b82f6' }}>Braga</span>
+            </h1>
+
+            <p style={{
+              maxWidth: '560px',
+              margin: '0 0 28px',
+              color: '#93a4b8',
+              fontSize: '16px',
+              lineHeight: 1.75,
+            }}>
+              Platform Engineer focused on Kubernetes, OpenShift, DevOps and MLOps.
+              Download the complete CV as a ready-to-share PDF.
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              {['A4 PDF', '1 page', 'Updated 2026'].map(label => (
+                <span key={label} style={{
+                  color: '#93c5fd',
+                  fontFamily: 'monospace',
+                  fontSize: '11px',
+                  padding: '7px 10px',
+                  border: '1px solid #1e3a5f',
+                  borderRadius: '4px',
+                  background: 'rgba(59,130,246,0.06)',
+                }}>
+                  {label}
+                </span>
+              ))}
+            </div>
+          </section>
+
+          <section style={{
+            background: '#0b1422',
+            border: '1px solid #1e3a5f',
+            borderRadius: '14px',
+            padding: '18px',
+            boxShadow: '0 28px 70px rgba(0,0,0,0.35)',
+          }}>
+            <div style={{
+              position: 'relative',
+              minHeight: '300px',
+              borderRadius: '10px',
+              background: 'linear-gradient(145deg, #e8eef8, #dbe5f3)',
+              padding: '28px',
+              overflow: 'hidden',
+            }}>
+              <div style={{
+                position: 'absolute',
+                inset: '0',
+                background: 'linear-gradient(135deg, rgba(59,130,246,0.09), transparent 45%)',
+              }} />
+              <div style={{ position: 'relative', background: '#fff', height: '244px', borderRadius: '4px', padding: '22px', boxShadow: '0 12px 30px rgba(15,23,42,0.18)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', paddingBottom: '12px', borderBottom: '2px solid #1d4ed8' }}>
+                  <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: '#bfdbfe' }} />
+                  <div style={{ flex: 1 }}>
+                    <div style={{ width: '76%', height: '8px', borderRadius: '2px', background: '#0f172a', marginBottom: '7px' }} />
+                    <div style={{ width: '52%', height: '5px', borderRadius: '2px', background: '#3b82f6' }} />
+                  </div>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 0.75fr', gap: '18px', paddingTop: '16px' }}>
+                  <div>
+                    {[84, 68, 92, 74].map((width, i) => (
+                      <div key={i} style={{ width: `${width}%`, height: '5px', borderRadius: '2px', background: i === 0 ? '#1d4ed8' : '#cbd5e1', marginBottom: i === 0 ? '10px' : '7px' }} />
+                    ))}
+                    {[72, 88, 58, 76].map((width, i) => (
+                      <div key={i} style={{ width: `${width}%`, height: '4px', borderRadius: '2px', background: '#e2e8f0', marginBottom: '6px' }} />
+                    ))}
+                  </div>
+                  <div>
+                    {[70, 88, 62, 91, 75].map((width, i) => (
+                      <div key={i} style={{ width: `${width}%`, height: '5px', borderRadius: '2px', background: i === 0 ? '#1d4ed8' : '#cbd5e1', marginBottom: i === 0 ? '10px' : '7px' }} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ padding: '20px 4px 4px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '16px' }}>
+                <div>
+                  <p style={{ margin: '0 0 4px', color: '#e2eaf4', fontSize: '14px', fontWeight: '700' }}>MiguelTomas_CV.pdf</p>
+                  <p style={{ margin: 0, color: '#7a9bbf', fontSize: '12px' }}>A4 · PDF document</p>
+                </div>
+                <div style={{
+                  width: '42px',
+                  height: '42px',
+                  display: 'grid',
+                  placeItems: 'center',
+                  borderRadius: '8px',
+                  background: 'rgba(59,130,246,0.10)',
+                  border: '1px solid rgba(59,130,246,0.22)',
+                  color: '#60a5fa',
+                  flexShrink: 0,
+                }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                    <path d="M14 2v6h6M12 11v6m0 0 3-3m-3 3-3-3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <PDFDownloadLink
+                document={<CVDocument />}
+                fileName="MiguelTomas_CV.pdf"
+                style={{ textDecoration: 'none' }}
+              >
+                {({ loading, error }) => (
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '10px',
+                      width: '100%',
+                      boxSizing: 'border-box',
+                      background: error ? '#7f1d1d' : loading ? '#1e3a5f' : '#1d4ed8',
+                      color: '#fff',
+                      borderRadius: '7px',
+                      padding: '14px 20px',
+                      fontSize: '14px',
+                      fontWeight: '700',
+                      cursor: error || loading ? 'wait' : 'pointer',
+                      transition: 'background 160ms ease',
+                    }}
+                  >
+                    {error ? 'PDF unavailable' : loading ? 'Preparing PDF...' : 'Download CV'}
+                    {!error && !loading && (
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    )}
+                  </span>
+                )}
+              </PDFDownloadLink>
+            </div>
+          </section>
+        </main>
       </div>
     </div>
   )
